@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>匠人介绍 - 缠花绽芳</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nacre: {
+              dark: '#0F1C2E',
+              base: '#1A2C42',
+              light: '#D4E0F0',
+              sheen: '#94A6C2',
+              gold: '#D88A94'
+            }
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl {
+        text-shadow: 0 0 8px rgba(212, 224, 240, 0.4);
+      }
+      .nacre-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(186, 230, 253, 0.5);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+      }
+      .nacre-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(186, 230, 253, 0.8);
+        box-shadow: 0 12px 40px rgba(148, 166, 194, 0.2);
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen font-sans">
+<header class="fixed w-full top-0 z-50 transition-all duration-500 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold tracking-wide">缠花绽芳</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold transition-colors">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold transition-colors">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold transition-colors">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold transition-colors">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold transition-colors">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold transition-colors text-nacre-gold">匠人介绍</a>
+      <a href="shop.html" class="hover:text-nacre-gold transition-colors">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold transition-colors">预约体验</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pt-28 pb-20">
+  <div class="container mx-auto px-6 max-w-5xl">
+    <h1 class="text-4xl font-serif text-center mb-12 text-nacre-sheen">非遗匠人 · 传承基地</h1>
+
+    <!-- 老一辈核心传承人（保留图片） -->
+    <h2 class="text-2xl font-serif mb-6 text-nacre-gold">一、核心非遗传承人</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <div class="nacre-card p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center">
+        <img src="ccr.jpg" class="w-40 h-40 object-cover rounded-lg flex-shrink-0" alt="陈美娥">
+        <div>
+          <h3 class="text-xl mb-2 font-bold">陈广英｜湖北英山缠花 省级非遗传承人</h3>
+          <p>深耕缠花六十余年，英山缠花核心创始人，整理复原传统婚嫁凤冠、花鸟纹样，推动英山缠花列入国家级非物质文化遗产，是缠花传承的奠基者。</p>
+        </div>
+      </div>
+      <div class="nacre-card p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center">
+        <img src="ccr2.jpg" class="w-40 h-40 object-cover rounded-lg flex-shrink-0" alt="张仕文">
+        <div>
+          <h3 class="text-xl mb-2 font-bold">孙莹｜英山缠花 市级传承人</h3>
+          <p>专注传统缠花形制复原，深耕民俗题材缠花，长期开展非遗进校园、社区教学，普及缠花技艺。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 青年匠人代表（取消图片，纯文字卡片） -->
+    <h2 class="text-2xl font-serif mb-6 text-nacre-gold">二、青年匠人代表</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="nacre-card p-6 rounded-xl">
+        <h3 class="text-xl mb-2 font-bold">卢华英｜90后青年非遗传承人</h3>
+        <p>陈美娥直系弟子，擅长牡丹、蝴蝶、新中式缠花首饰，改良传统缠花适配现代汉服、日常穿搭，是国内最具影响力的缠花青年匠人。</p>
+      </div>
+      <div class="nacre-card p-6 rounded-xl">
+        <h3 class="text-xl mb-2 font-bold">刘思汝｜客家缠花青年匠人</h3>
+        <p>深耕江西客家缠花派系，擅长清雅花卉、流苏发饰，传承南方细腻缠花技法，推动客家缠花年轻化。</p>
+      </div>
+      <div class="nacre-card p-6 rounded-xl">
+        <h3 class="text-xl mb-2 font-bold">林小惜｜民间青年传播匠人</h3>
+        <p>专注古风缠花配饰创作，面向汉服爱好者，通过线上教学、短视频传播，扩大缠花大众认知度。</p>
+      </div>
+    </div>
+
+    <!-- 传承基地（保留图片） -->
+    <h2 class="text-2xl font-serif mb-6 text-nacre-gold">三、官方传承基地</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="nacre-card p-6 rounded-xl text-center">
+        <img src="jd2.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="英山缠花传习所">
+        <h3 class="text-xl mb-2 font-bold">英山缠花传习所</h3>
+        <p>湖北黄冈英山县，国家级非遗核心传承基地，开展缠花教学、匠人培养、非遗研学，陈美娥牵头建立。</p>
+      </div>
+      <div class="nacre-card p-6 rounded-xl text-center">
+        <img src="jd.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="英山县非遗展示中心">
+        <h3 class="text-xl mb-2 font-bold">英山县非遗展示中心</h3>
+        <p>省级公共传承平台，集缠花展示、体验、科普于一体，面向大众开放。</p>
+      </div>
+      <div class="nacre-card p-6 rounded-xl text-center">
+        <img src="jd3.jpg" class="w-full h-48 object-cover rounded-lg mb-4" alt="客家缠花传承基地">
+        <h3 class="text-xl mb-2 font-bold">客家缠花传承基地</h3>
+        <p>江西赣州官方传习基地，传承南方客家缠花技艺，开展地域非遗保护。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

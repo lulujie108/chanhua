@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订单结算 - 缠花绽芳</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { nacre: { dark:'#0F1C2E', base:'#1A2C42', light:'#D4E0F0', sheen:'#94A6C2', gold:'#D88A94' }},
+          fontFamily: { serif:['Noto Serif SC','serif'], sans:['Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl { text-shadow: 0 0 8px rgba(212,224,240,0.4); }
+      .nacre-card { background:rgba(255,255,255,0.7); backdrop-filter:blur(8px); border:1px solid rgba(186,230,253,0.5); box-shadow:0 8px 32px rgba(0,0,0,0.08); }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen">
+
+<header class="fixed w-full top-0 z-50 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold">缠花绽芳</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold">匠人介绍</a>
+      <a href="shop.html" class="hover:text-nacre-gold">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold">预约体验</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pt-28 pb-20">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <h1 class="text-4xl font-serif text-center mb-10 text-nacre-sheen">订单结算</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- 收货信息 -->
+      <div class="lg:col-span-2 nacre-card p-6 rounded-xl">
+        <h2 class="text-xl font-serif mb-6 text-nacre-gold">收货信息</h2>
+        <form id="order-form" class="space-y-4">
+          <div>
+            <label class="block mb-1">收货人姓名</label>
+            <input type="text" required class="w-full border rounded px-4 py-2 bg-white/80" placeholder="请输入姓名">
+          </div>
+          <div>
+            <label class="block mb-1">联系电话</label>
+            <input type="tel" required class="w-full border rounded px-4 py-2 bg-white/80" placeholder="请输入手机号">
+          </div>
+          <div>
+            <label class="block mb-1">收货地址</label>
+            <textarea required rows="3" class="w-full border rounded px-4 py-2 bg-white/80" placeholder="省/市/区/详细地址"></textarea>
+          </div>
+          <div>
+            <label class="block mb-1">备注信息（选填）</label>
+            <textarea rows="2" class="w-full border rounded px-4 py-2 bg-white/80" placeholder="定制要求、发货备注等"></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- 订单预览（修复图片路径，加 ./ ） -->
+      <div class="nacre-card p-6 rounded-xl h-fit">
+        <h2 class="text-xl font-serif mb-6 text-nacre-gold">订单预览</h2>
+        <div id="order-list" class="space-y-4 border-b pb-4 mb-4"></div>
+        <div class="flex justify-between text-lg mb-2">
+          <span>商品总计</span>
+          <span id="order-total">¥0</span>
+        </div>
+        <div class="flex justify-between text-lg mb-4">
+          <span>运费</span>
+          <span>¥0（包邮）</span>
+        </div>
+        <div class="flex justify-between text-xl font-bold text-nacre-gold border-t pt-4 mb-6">
+          <span>应付总额</span>
+          <span id="pay-total">¥0</span>
+        </div>
+        <button onclick="submitOrder()" class="w-full py-3 bg-nacre-gold text-white rounded-lg hover:opacity-90">
+          提交订单
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+const listDom = document.getElementById('order-list');
+const totalDom = document.getElementById('order-total');
+const payDom = document.getElementById('pay-total');
+let total = 0;
+
+// 修复：图片路径加 ./
+if(cart.length === 0){
+  listDom.innerHTML = '<p class="text-center py-4">暂无商品</p>';
+}else{
+  cart.forEach(item=>{
+    total += item.price * item.count;
+    listDom.innerHTML += `
+      <div class="flex gap-3 items-center">
+        <img src="./${item.img}" class="w-16 h-16 object-cover rounded" onerror="this.style.display='none'">
+        <div class="flex-1 text-sm">
+          <p>${item.name}</p>
+          <p class="text-slate-500">¥${item.price} × ${item.count}</p>
+        </div>
+      </div>
+    `;
+  })
+}
+totalDom.innerText = `¥${total}`;
+payDom.innerText = `¥${total}`;
+
+// 提交订单（清空购物车 + 跳转首页）
+function submitOrder(){
+  const form = document.getElementById('order-form');
+  if(!form.checkValidity()){
+    alert('请填写完整收货信息');
+    return;
+  }
+  localStorage.removeItem('cart');
+  alert('订单提交成功！感谢购买~');
+  location.href="index.html";
+}
+</script>
+</body>
+</html>

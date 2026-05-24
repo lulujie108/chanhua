@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>缠花工艺简介 - 详细内容</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nacre: {
+              dark: '#0F1C2E',
+              base: '#1A2C42',
+              light: '#D4E0F0',
+              sheen: '#94A6C2',
+              gold: '#D88A94'
+            }
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl {
+        text-shadow: 0 0 8px rgba(212, 224, 240, 0.4);
+      }
+      .nacre-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(186, 230, 253, 0.5);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+      }
+      .nacre-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(186, 230, 253, 0.8);
+        box-shadow: 0 12px 40px rgba(148, 166, 194, 0.2);
+      }
+      .scroll-smooth {
+        scroll-behavior: smooth;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen font-sans scroll-smooth">
+<header class="fixed w-full top-0 z-50 transition-all duration-500 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold tracking-wide">缠花凝丝</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold transition-colors">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold transition-colors text-nacre-gold">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold transition-colors">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold transition-colors">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold transition-colors">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold transition-colors">匠人介绍</a>
+      <a href="shop.html" class="hover:text-nacre-gold transition-colors">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold transition-colors">预约体验</a>
+    </nav>
+    <button class="md:hidden text-xl text-slate-700">
+      <i class="fa fa-bars"></i>
+    </button>
+  </div>
+</header>
+<section class="pt-28 pb-20">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <h1 class="text-4xl font-serif text-center mb-10 text-nacre-sheen">缠花工艺 · 详细介绍</h1>
+
+    <div class="nacre-card p-8 rounded-xl mb-8">
+      <div class="flex flex-col md:flex-row gap-6 items-center">
+        <img src="10.jpg" alt="缠花工艺" class="w-full md:w-1/2 h-64 object-cover rounded-lg shrink-0">
+        <div>
+          <h3 class="text-2xl mb-4 text-nacre-gold">一、什么是缠花</h3>
+          <p class="leading-relaxed">缠花，又称缠丝花，国家级非物质文化遗产，是以铜丝为骨架、蚕丝线 / 冰丝线为面料，经弯丝塑形、棉纸打底、密线缠绕、组装缀饰四大核心工序，手工制作立体花卉、鸟兽纹样的东方传统指尖工艺，与螺钿、绒花、缂丝并称中式非遗四大雅致技艺。</p>
+          <p class="mb-2">它以丝线层层缠绕塑造永不凋零的繁花，兼具立体雕塑的层次与刺绣的细腻温润，是中式含蓄温柔美学的典型代表。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nacre-card p-8 rounded-xl mb-8">
+      <div class="flex flex-col md:flex-row-reverse gap-6 items-center">
+        <img src="16.jpg" alt="缠花作品" class="w-full md:w-1/2 h-64 object-cover rounded-lg shrink-0">
+        <div>
+          <h3 class="text-2xl mb-4 text-nacre-gold">二、缠花主要类型</h3>
+          <p class="mb-2">🌟 婚嫁礼冠：形制华贵端庄，专为中式婚典，寓意缠住良缘、岁岁圆满。</p>
+          <p class="mb-2">🌟 发簪步摇：造型清雅灵动，适配汉服穿搭，尽显古风气韵、摇曳风姿。</p>
+          <p class="mb-2">🌟 发钗对簪：质感素雅清新，适配日常造型，主打简约温婉、百搭耐看。</p>
+          <p class="mb-2">🌟 边夹胸针：造型小巧精致，融合现代穿搭，兼顾国风韵味、日常实用。</p>
+          <p class="mb-2">🌟 文创摆件：花艺立体精巧，可作装饰收藏，兼具审美价值、馈赠意义。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nacre-card p-8 rounded-xl mb-8">
+      <div class="flex flex-col md:flex-row gap-6 items-center">
+        <img src="13.jpg" alt="缠花细节" class="w-full md:w-1/2 h-64 object-cover rounded-lg shrink-0">
+        <div>
+          <h3 class="text-2xl mb-4 text-nacre-gold">三、缠花的工艺特点</h3>
+          <p class="mb-2">1.永不凋零:纯丝线与铜丝制作，不受季节、时间影响，可永久保存，寓意岁岁繁花、长久美好。</p>
+          <p class="mb-2">2.纯手工技艺:全程无机器辅助，弯丝、打底、缠绕、整形全靠手工，每一件作品都是独一无二</p>
+          <p class="mb-2">3.细腻精致:丝线细密平整，无跳线、无露底，光影下丝光流转，质感温柔高级。</p>
+          <p>4.组装缀饰:调整花瓣弧度、组合造型，搭配珍珠、流苏点缀，完成完整作品。</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="nacre-card p-8 rounded-xl mb-8">
+      <div class="flex flex-col md:flex-row-reverse gap-6 items-center">
+        <img src="7.jpg" alt="缠花价值" class="w-full md:w-1/2 h-64 object-cover rounded-lg shrink-0">
+        <div>
+          <h3 class="text-2xl mb-4 text-nacre-gold">四、缠花文化价值</h3>
+          <p class="mb-2">缠花作为国家级非物质文化遗产，承载着中式独有的浪漫与祈愿。“缠” 意为牵绊相守，“花” 象征美好永续，自古多用于婚嫁、贺寿、生辰祈福，寓意缠住良缘、花开不败、福寿绵长。它以丝线缠绕出立体温婉的花艺，凝聚千年民俗文化与匠人匠心，既传承着传统指尖技艺，也代表含蓄雅致的东方美学，如今融入现代国风生活，成为兼具文化底蕴与审美价值的非遗符号。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

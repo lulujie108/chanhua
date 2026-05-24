@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>购物车 - 缠花绽芳</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { nacre: { dark:'#0F1C2E', base:'#1A2C42', light:'#D4E0F0', sheen:'#94A6C2', gold:'#D88A94' }},
+          fontFamily: { serif:['Noto Serif SC','serif'], sans:['Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl { text-shadow: 0 0 8px rgba(212,224,240,0.4); }
+      .nacre-card { background:rgba(255,255,255,0.7); backdrop-filter:blur(8px); border:1px solid rgba(186,230,253,0.5); box-shadow:0 8px 32px rgba(0,0,0,0.08); }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen">
+
+<header class="fixed w-full top-0 z-50 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold">缠花绽芳</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold">匠人介绍</a>
+      <a href="shop.html" class="hover:text-nacre-gold">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold">预约体验</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pt-28 pb-20">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <h1 class="text-4xl font-serif text-center mb-10 text-nacre-sheen">我的购物车</h1>
+    <div class="nacre-card p-6 rounded-xl" id="cart-list"></div>
+  </div>
+</section>
+
+<script>
+function renderCart() {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let box = document.getElementById('cart-list');
+  box.innerHTML = '';
+
+  if (cart.length === 0) { 
+    box.innerHTML = `
+      <p class="text-center py-10 text-slate-500">购物车还是空的哦</p>
+      <div class="text-center">
+        <a href="shop.html" class="px-6 py-2 bg-nacre-gold text-white rounded-lg inline-block">去选购商品</a>
+      </div>`; 
+    return; 
+  }
+
+  let total = 0;
+  cart.forEach((item, idx) => {
+    total += item.price * item.count;
+    // 重点：图片宽高+object-cover，强制显示
+    box.innerHTML += `
+      <div class="flex items-center gap-4 border-b pb-4 mb-4">
+        <img src="./${item.img}" class="w-24 h-24 object-cover rounded-lg" onerror="this.style.display='none'">
+        <div class="flex-1">
+          <h3 class="text-lg font-bold text-nacre-gold">${item.name}</h3>
+          <p>¥${item.price}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="changeCount(${idx},-1)" class="px-3 py-1 border rounded">-</button>
+          <span class="w-8 text-center">${item.count}</span>
+          <button onclick="changeCount(${idx},1)" class="px-3 py-1 border rounded">+</button>
+        </div>
+        <button onclick="delItem(${idx})" class="text-red-400 hover:text-red-600">删除</button>
+      </div>
+    `;
+  });
+
+  box.innerHTML += `
+    <div class="mt-6 flex justify-between items-center">
+      <p class="text-xl">合计：<span class="text-nacre-gold font-bold">¥${total}</span></p>
+      <div class="flex gap-4">
+        <a href="shop.html" class="px-6 py-2 border border-nacre-gold text-nacre-gold rounded-lg">继续选购</a>
+        <button onclick="location.href='checkout.html'" class="px-6 py-2 bg-nacre-gold text-white rounded-lg">去结算</button>
+      </div>
+    </div>
+  `;
+}
+
+function changeCount(index, n) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart[index].count += n;
+  if (cart[index].count < 1) cart[index].count = 1;
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+function delItem(index) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.splice(index, 1);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  renderCart();
+}
+
+renderCart();
+</script>
+</body>
+</html>

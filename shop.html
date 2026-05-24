@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品购买 - 缠花绽芳</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { nacre: { dark:'#0F1C2E', base:'#1A2C42', light:'#D4E0F0', sheen:'#94A6C2', gold:'#D88A94' }},
+          fontFamily: { serif:['Noto Serif SC','serif'], sans:['Inter','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl { text-shadow: 0 0 8px rgba(212,224,240,0.4); }
+      .nacre-card { background:rgba(255,255,255,0.7); backdrop-filter:blur(8px); border:1px solid rgba(186,230,253,0.5); box-shadow:0 8px 32px rgba(0,0,0,0.08); transition:all 0.4s; }
+      .nacre-card:hover { transform:translateY(-6px); border-color:rgba(186,230,253,0.8); box-shadow:0 12px 40px rgba(148,166,194,0.2); }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen">
+
+<header class="fixed w-full top-0 z-50 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold">缠花绽芳</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold">匠人介绍</a>
+      <a href="shop.html" class="text-nacre-gold">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold">预约体验</a>
+    </nav>
+  </div>
+</header>
+
+<section class="pt-28 pb-20">
+  <div class="container mx-auto px-6">
+    <h1 class="text-4xl font-serif text-center mb-10 text-nacre-sheen">非遗缠花作品 · 匠心定制</h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="nacre-card p-6 text-center">
+        <img src="15.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">牡丹蝴蝶发夹</h3>
+        <p class="text-lg mb-3">¥ 398</p>
+        <button onclick="addToCart({id:1,name:'牡丹蝴蝶发夹',price:298,img:'chanhua1.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+      <div class="nacre-card p-6 text-center">
+        <img src="17.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">百合蝴蝶发梳</h3>
+        <p class="text-lg mb-3">¥ 128</p>
+        <button onclick="addToCart({id:2,name:'百合蝴蝶发梳',price:268,img:'chanhua2.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+      <div class="nacre-card p-6 text-center">
+        <img src="14.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">黑玫瑰发饰</h3>
+        <p class="text-lg mb-3">¥ 168</p>
+        <button onclick="addToCart({id:3,name:'黑玫瑰发饰',price:198,img:'chanhua3.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+      <div class="nacre-card p-6 text-center">
+        <img src="18.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">渐变粉花流苏胸针</h3>
+        <p class="text-lg mb-3">¥ 68</p>
+        <button onclick="addToCart({id:4,name:'渐变粉花流苏胸针',price:238,img:'chanhua4.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+      <div class="nacre-card p-6 text-center">
+        <img src="9.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">荷花木簪</h3>
+        <p class="text-lg mb-3">¥ 198</p>
+        <button onclick="addToCart({id:5,name:'栀子花木簪',price:228,img:'chanhua5.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+      <div class="nacre-card p-6 text-center">
+        <img src="8.jpg" class="w-full h-48 object-cover rounded-lg mb-4">
+        <h3 class="text-xl text-nacre-gold mb-2">缠花凤冠</h3>
+        <p class="text-lg mb-3">¥ 980</p>
+        <button onclick="addToCart({id:6,name:'孔雀缠花凤冠',price:1980,img:'chanhua8.jpg'})" class="px-5 py-2 bg-nacre-gold text-white rounded">加入购物车</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+function addToCart(product) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let exist = cart.find(i => i.id === product.id);
+  if (exist) exist.count++;
+  else cart.push({...product, count:1});
+  localStorage.setItem('cart', JSON.stringify(cart));
+  // 弹窗提示 + 跳转购物车
+  if(confirm(product.name + ' 已加入购物车，是否前往查看？')){
+    location.href="cart.html";
+  }
+}
+</script>
+</body>
+</html>

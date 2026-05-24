@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>缠花历史渊源 - 详细内容</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nacre: {
+              dark: '#0F1C2E',
+              base: '#1A2C42',
+              light: '#D4E0F0',
+              sheen: '#94A6C2',
+              gold: '#D88A94'
+            }
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-pearl {
+        text-shadow: 0 0 8px rgba(212, 224, 240, 0.4);
+      }
+      .nacre-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(186, 230, 253, 0.5);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+      }
+      .nacre-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(186, 230, 253, 0.8);
+        box-shadow: 0 12px 40px rgba(148, 166, 194, 0.2);
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-50 text-slate-700 min-h-screen font-sans">
+<header class="fixed w-full top-0 z-50 transition-all duration-500 py-4">
+  <div class="container mx-auto px-6 flex justify-between items-center">
+    <a href="index.html" class="text-2xl font-serif text-nacre-sheen text-pearl font-bold tracking-wide">缠花绽芳</a>
+    <nav class="hidden md:flex gap-8">
+      <a href="index.html" class="hover:text-nacre-gold transition-colors">首页</a>
+      <a href="about.html" class="hover:text-nacre-gold transition-colors">工艺简介</a>
+      <a href="history.html" class="hover:text-nacre-gold transition-colors text-nacre-gold">历史渊源</a>
+      <a href="crafts.html" class="hover:text-nacre-gold transition-colors">技法流程</a>
+      <a href="gallery.html" class="hover:text-nacre-gold transition-colors">经典作品</a>
+      <a href="masters.html" class="hover:text-nacre-gold transition-colors">匠人介绍</a>
+      <a href="shop.html" class="hover:text-nacre-gold transition-colors">作品购买</a>
+      <a href="contact.html" class="hover:text-nacre-gold transition-colors">预约体验</a>
+    </nav>
+  </div>
+</header>
+<section class="pt-28 pb-20">
+  <div class="relative w-full min-h-[1300px] py-16 overflow-hidden">
+  <!-- 淡国风暗纹背景 -->
+  <div class="absolute inset-0 opacity-6 pointer-events-none">
+    <svg width="100%" height="100%">
+      <path d="M0,220 Q200,160 400,240 T760,260" stroke="#D88A94" stroke-width="1" fill="none"></path>
+      <path d="M0,650 Q240,710 480,650 T920,690" stroke="#94A6C2" stroke-width="1" fill="none"></path>
+    </svg>
+  </div>
+
+  <!-- 1. 唐宋 · 萌芽缘起（左上，加宽卡片） -->
+  <div class="nacre-card p-5 rounded-xl absolute top-20 left-6 w-72 z-10">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-nacre-gold text-xl">🪷</span>
+      <h4 class="text-lg font-serif text-nacre-gold">1. 唐宋 · 萌芽缘起</h4>
+    </div>
+    <p class="text-sm opacity-80 leading-relaxed">缠花最早雏形诞生于唐代，兴盛于北宋。
+古人崇尚簪花习俗，鲜花易枯萎、难保存，宫廷匠人便用铜丝做骨、丝线缠绕，仿制永不凋零的花卉，专供贵族女子佩戴于发髻、步摇之上。
+宋代市井文化繁荣，簪花成为全民风尚，缠花从宫廷流入民间，开始用于婚嫁、节庆，纹样多以牡丹、莲花为主，风格简约雅致。</p>
+  </div>
+
+  <!-- 2. 元明 · 技艺定型（中上，与唐宋垂直间距大幅拉开） -->
+  <div class="nacre-card p-5 rounded-xl absolute top-[340px] left-1/2 -translate-x-1/2 w-72 z-10">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-nacre-gold text-xl">🌿</span>
+      <h4 class="text-lg font-serif text-nacre-gold">2. 元明 · 技艺定型</h4>
+    </div>
+    <p class="text-sm opacity-80 leading-relaxed">元代受少数民族文化影响，缠花融入简约硬朗的纹样，形制偏向小巧配饰。
+明代是缠花技法定型的关键时期：
+技法成熟：弯丝、打底、缠绕、组装的完整工序完全形成；
+普及民间：成为古代闺阁女子必修手艺，女子出嫁前多会自制缠花首饰；
+用途拓展：除头饰外，开始用于孩童鞋帽、香包、摆件，寓意平安吉祥。</p>
+  </div>
+
+  <!-- 3. 清代 · 全盛繁华（右下，垂直位置下移，加宽卡片） -->
+  <div class="nacre-card p-5 rounded-xl absolute top-[520px] right-8 w-72 z-10">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-nacre-gold text-xl">🌸</span>
+      <h4 class="text-lg font-serif text-nacre-gold">3. 清代 · 全盛繁华</h4>
+    </div>
+    <p class="text-sm opacity-80 leading-relaxed">清代是缠花最鼎盛的时期，深度融入婚嫁、生辰、贺寿、祈福、祭祀等全套民俗礼仪，形成两大核心传承流派：
+湖北英山缠花（国家级非遗）
+楚文化底蕴浓厚，题材涵盖花鸟、瑞兽、龙凤，多用于婚嫁凤冠、孩童配饰，寓意缠住良缘、平安顺遂，是最正统的缠花流派。
+客家缠花、闽南缠花
+随人口迁徙流传至南方，风格精巧细腻，多用于头饰、胸饰，适配客家婚嫁习俗，纹样更偏向清新花卉。
+清代缠花不再只是首饰，成为贯穿人一生的礼仪符号：孩童满月戴缠花祈福、婚嫁用缠花定姻缘、长辈寿辰赠缠花贺福寿，民俗意义达到顶峰。</p>
+  </div>
+
+  <!-- 5. 当代 · 国风新生（中下核心，居中对齐，位置下移） -->
+  <div class="nacre-card p-5 rounded-xl absolute top-[820px] left-1/2 -translate-x-1/2 w-72 z-10">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-nacre-gold text-xl">🦋</span>
+      <h4 class="text-lg font-serif text-nacre-gold">5. 当代 · 国风新生</h4>
+    </div>
+    <p class="text-sm opacity-80 leading-relaxed">2008 年，英山缠花被列入国家级非物质文化遗产，国家开始扶持保护。
+随着汉服文化、新中式美学兴起，缠花重新回归大众视野：
+年轻匠人改良配色与形制，推出发簪、胸针、文创摆件；
+从传统婚嫁礼器，变为国风日常配饰、艺术收藏品；
+结合现代审美创新，成为当代热门的非遗文化符号，实现千年技艺的年轻化传承。</p>
+  </div>
+
+  <!-- 4. 近现代 · 沉寂濒危（左下，底部预留充足空间） -->
+  <div class="nacre-card p-5 rounded-xl absolute top-[1040px] left-6 w-72 z-10">
+    <div class="flex items-center gap-2 mb-2">
+      <span class="text-nacre-gold text-xl">🌱</span>
+      <h4 class="text-lg font-serif text-nacre-gold">4. 近现代 · 沉寂濒危</h4>
+    </div>
+    <p class="text-sm opacity-80 leading-relaxed">清末至近现代，战乱频发、西式首饰涌入、传统服饰衰落，缠花失去日常使用场景，匠人锐减、传承断裂。
+到 20 世纪末，仅湖北英山少数老人掌握完整技艺，缠花濒临失传，被列入濒危传统技艺名录。</p>
+  </div>
+
+  <!-- SVG曲线+箭头：适配新卡片高度，调整起止点，保持原走向不变 -->
+  <svg class="absolute top-0 left-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 960 1300">
+    <defs>
+      <marker id="arrowGold" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#D88A94"/>
+      </marker>
+      <marker id="arrowBlue" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+        <polygon points="0 0, 9 3.5, 0 7" fill="#94A6C2"/>
+      </marker>
+    </defs>
+
+    <!-- 唐宋 → 元明：调整起点终点，匹配加高后的卡片 -->
+    <path d="M230,240 Q340,300 480,350" stroke="#D88A94" stroke-width="2.2" fill="none" stroke-linecap="round" marker-end="url(#arrowGold)"/>
+    <!-- 元明 → 清代：长柔弧线，右下空间充足 -->
+    <path d="M530,380 Q660,440 770,510" stroke="#D88A94" stroke-width="2.2" fill="none" stroke-linecap="round" marker-end="url(#arrowGold)"/>
+    <!-- 清代 → 当代：平缓回流，避开文字区域 -->
+    <path d="M740,540 Q610,680 530,810" stroke="#94A6C2" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+    <!-- 当代 → 近现代：下沉柔和曲线，间距舒适 -->
+    <path d="M470,840 Q330,930 230,1050" stroke="#94A6C2" stroke-width="2" fill="none" stroke-linecap="round" marker-end="url(#arrowBlue)"/>
+
+    <!-- 缠花传统纹样点缀，位置避开卡片文字 -->
+    <circle cx="320" cy="290" r="3.5" fill="#D88A94"/>
+    <circle cx="640" cy="460" r="3.5" fill="#94A6C2"/>
+    <path d="M410,720 l 6,-6 l 6,6 l -6,6 z" fill="#D88A94"/>
+  </svg>
+</div>
+</section>
+</body>
+</html>
